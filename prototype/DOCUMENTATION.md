@@ -140,12 +140,12 @@ I'm not at the laptop. Nobody is there to type a password at that moment, so the
 The file `/etc/sudoers.d/wakeful` contains one line:
 
 ```
-adamkaderbhai ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1
+your-username ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1
 ```
 
 | Part | Meaning |
 |---|---|
-| `adamkaderbhai` | This only applies to my user |
+| `your-username` | Only applies to your user account |
 | `ALL=` | On this machine |
 | `(root)` | The commands run as root (admin) |
 | `NOPASSWD:` | No password needed for the commands that follow |

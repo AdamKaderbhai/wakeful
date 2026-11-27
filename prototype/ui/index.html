@@ -34,6 +34,7 @@
   .orb.awake { background: var(--awake); box-shadow: 0 0 0 6px rgba(245,185,66,0.18), 0 0 28px rgba(245,185,66,0.45); }
   .state { font-size: 18px; font-weight: 650; }
   .reason, .battery { color: var(--muted); font-size: 13px; }
+  .battery.hot { color: var(--danger); }
   .error { display: none; background: rgba(239,91,91,0.12); border: 1px solid rgba(239,91,91,0.4); color: #ffb3b3; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 14px; }
 
   /* toggle */
@@ -117,9 +118,11 @@
     $("orb").classList.toggle("awake", !!s.awake);
     $("state").textContent = s.awake ? "Awake, lid closed OK" : "Sleep allowed";
     $("reason").textContent = s.reason || "";
-    $("battery").textContent = s.battery == null
-      ? ""
-      : `Battery ${s.battery}%${s.on_ac ? " · charging" : ""}`;
+    const parts = [];
+    if (s.battery != null) parts.push(`Battery ${s.battery}%${s.on_ac ? " · plugged in" : ""}`);
+    if (s.thermal_name) parts.push(`Heat: ${s.thermal_name}`);
+    $("battery").textContent = parts.join(" · ");
+    $("battery").classList.toggle("hot", s.thermal >= 2);
 
     $("error").style.display = s.error ? "block" : "none";
     $("error").textContent = s.error || "";
